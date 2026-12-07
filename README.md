@@ -21,6 +21,7 @@ The brain thinks by calling the Claude Code CLI (`claude`) that is installed and
 | `shared/city.ts` | The growth rules: weekly XP, building levels, condition, town hall score, city stages. |
 | `shared/platforms.ts` | The seven platforms, their metrics and aims. |
 | `server/brain/` | The brain: what it is told (`context.ts`), how it is called (`engine.ts`), and its jobs (`jobs/`). |
+| `server/brain/company.ts` | The founders' shared brain (the private repo `EZCLICKAI-LLC/ezclick-brain`, cloned beside this repo as `../ezclick-brain`, or set `HUB_COMPANY_BRAIN`). Its `BRAND.md` and `MARKETING.md` go into the context of every task for a CollegeSwipe business (names matching `HUB_COMPANY_BRAIN_MATCH`, by default CollegeSwipe or Scholars); other businesses are unchanged. Pulled from GitHub at most hourly; if the folder is missing, nothing changes. |
 | `server/connectors/` | One file per platform. Sign-in and session checks work; `publish` and `fetchMetrics` are the two functions to fill in per platform. `email.ts` is the slot for the cold email tool. |
 | `server/scheduler.ts` | The daily routine, the weekly scoring, and the publisher. |
 | `web/src/city/` | The 3D city. `buildings/` has one file per building type. |

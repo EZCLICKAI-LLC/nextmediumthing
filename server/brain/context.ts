@@ -1,6 +1,7 @@
 import { and, desc, eq, isNull, or } from 'drizzle-orm'
 import { db, schema } from '../db/client.ts'
 import { PLATFORMS, metricLabel, type PlatformId } from '../../shared/platforms.ts'
+import { companyContext, usesCompanyBrain } from './company.ts'
 
 const { businesses, knowledge, goals } = schema
 
@@ -44,10 +45,15 @@ export function buildContext(businessId: number | null, platform: PlatformId | n
           b.links && `Links: ${b.links}`,
         ].filter(Boolean) as string[]),
       )
+      // The founders' brand rules and talking points, for EZCLICK's own products only.
+      parts.push(companyContext(b.name))
     }
   } else {
     const all = db.select().from(businesses).all()
     parts.push(section('Businesses', all.map((b) => `- ${b.name}: ${clip(b.description || b.offer || 'no description yet', 300)}`)))
+    // Once, even if several businesses use it.
+    const first = all.find((b) => usesCompanyBrain(b.name))
+    if (first) parts.push(companyContext(first.name).replace(/applies to [^)]*\)/, 'applies to the CollegeSwipe businesses)'))
   }
 
   const rows = db

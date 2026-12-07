@@ -11,12 +11,12 @@ describe('company brain', () => {
   it('applies to CollegeSwipe businesses only', () => {
     expect(usesCompanyBrain('CollegeSwipe Scholars: Bucks')).toBe(true)
     expect(usesCompanyBrain('College Swipe')).toBe(true)
-    expect(usesCompanyBrain('Two Tally Media')).toBe(false)
+    expect(usesCompanyBrain('Another Business')).toBe(false)
     expect(usesCompanyBrain(null)).toBe(false)
   })
 
   it('adds nothing for another business', () => {
-    expect(companySection('Two Tally Media', read)).toBe('')
+    expect(companySection('Another Business', read)).toBe('')
   })
 
   it('adds the brand and talking points for a CollegeSwipe business', () => {

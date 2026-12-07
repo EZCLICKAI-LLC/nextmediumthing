@@ -1,0 +1,25 @@
+{
+  "name": "reel-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts TestReel out/test-reel.mp4",
+    "still": "remotion still src/index.ts TestReel"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

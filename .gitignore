@@ -1,0 +1,9 @@
+node_modules
+dist
+data
+*.log
+.DS_Store
+martha
+instagram-agent
+reel-studio/out
+.env*

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796523402662,
+      "tag": "0000_loud_anita_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796528846012,
+      "tag": "0001_rainy_the_enforcers",
+      "breakpoints": true
+    }
+  ]
+}
